@@ -15,7 +15,7 @@
 | ERD | [`docs/7-erd.md`](docs/7-erd.md) | 테이블, 컬럼, 제약, 규칙을 지키는 위치, 확정한 결정(E) | DB 스키마나 SQL을 쓸 때 |
 | 실행 계획 | [`docs/8-plan.md`](docs/8-plan.md) | Task별 수행 작업, 완료 조건, 선행 Task, API 목록. 작업 순서는 이 문서를 따른다 | 구현을 시작하거나 진행 상황을 확인할 때 |
 | API 명세 | [`backend/swagger.yaml`](backend/swagger.yaml) | API의 요청, 응답, 오류 문구 (OpenAPI 3.1) | API를 만들거나 부를 때. API를 바꾸면 함께 고친다 |
-| DB 스키마 | [`docs/schema.sql`](docs/schema.sql) | 데이터베이스를 만드는 DDL. ERD를 따른다 | 데이터베이스를 만들거나 SQL을 쓸 때 |
+| DB 스키마 | [`backend/db/schema.sql`](backend/db/schema.sql) | 데이터베이스를 만드는 DDL. ERD를 따른다 | 데이터베이스를 만들거나 SQL을 쓸 때 |
 | 프롬프트 기록 | `docs/0-prompt/` | 날짜별 프롬프트와 결과 | 과거 결정의 경위를 확인할 때 |
 
 - `docs/`에 문서를 추가하거나 이름을 바꾸면 이 목록도 고친다.

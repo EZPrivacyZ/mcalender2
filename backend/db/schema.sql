@@ -1,9 +1,9 @@
--- MCalendar 데이터베이스 스키마 (PostgreSQL 18)
+-- MCalendar 데이터베이스 스키마 (PostgreSQL 17)
 -- 근거: docs/7-erd.md. 괄호 안은 도메인 정의서(BR, Q), PRD(PQ), ERD(E), 설계 원칙(O, D)의 번호이다.
 --
 -- 빈 데이터베이스에 한 번만 실행한다. 중간에 실패하면 아무것도 만들어지지 않는다.
 --   createdb --encoding=UTF8 --template=template0 mcalendar
---   psql --set ON_ERROR_STOP=1 --dbname mcalendar --file docs/schema.sql
+--   psql --set ON_ERROR_STOP=1 --dbname mcalendar --file backend/db/schema.sql
 
 BEGIN;
 
