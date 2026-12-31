@@ -8,6 +8,9 @@ export interface Clock {
   now(): CurrentTime;
 }
 
+// 연결할 수 없으면 거부한다
+export type ConnectionCheck = () => Promise<void>;
+
 export type CurrentLogin = { userId: number; loginId: number };
 
 export interface PasswordHasher {

@@ -1,3 +1,4 @@
+import { setTimeout } from 'node:timers/promises';
 import { Pool, types } from 'pg';
 import type { PoolClient } from 'pg';
 
@@ -19,6 +20,14 @@ export async function readServerVersion(pool: Pool): Promise<number> {
     `SELECT current_setting('server_version_num')::integer AS "serverVersion"`,
   );
   return rows[0]!.serverVersion;
+}
+
+// O-22: 데이터베이스가 응답하지 않아도 3초 안에 끝난다
+export async function checkConnection(pool: Pool): Promise<void> {
+  const timeout = setTimeout(3_000, undefined, { ref: false }).then(() => {
+    throw new Error('데이터베이스가 3초 안에 응답하지 않았습니다.');
+  });
+  await Promise.race([pool.query('SELECT 1'), timeout]);
 }
 
 // L-11

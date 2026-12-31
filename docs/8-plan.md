@@ -2,10 +2,12 @@
 
 ## 버전 및 변경 이력
 
-**현재 버전: 0.6** (2026-12-30)
+**현재 버전: 0.8** (2026-12-31)
 
 | 버전 | 일자 | 변경 내용 | 관련 항목 |
 |---|---|---|---|
+| 0.8 | 2026-12-31 | 구현된 백엔드에 맞게 기술 선택의 적용 상태와 패키지 정리 | 2절, BE-01 |
+| 0.7 | 2026-12-31 | 상태 확인 API 추가 | 3절 |
 | 0.6 | 2026-12-30 | 반복 일정의 기간 제한을 BE-07의 완료 조건에 추가 | BE-07 |
 | 0.5 | 2026-12-30 | PostgreSQL 17로 변경, 설치 확인 결과 반영 | 1절, DB-01, BE-01 |
 | 0.4 | 2026-12-30 | 와이어프레임의 문구와 위치가 확정되어 정할 것에서 제외 | 2절 |
@@ -13,7 +15,7 @@
 | 0.2 | 2026-12-30 | API 명세(`backend/swagger.yaml`) 연결, 캘린더의 범위 밖 날짜 확인 추가 | 3절, BE-12, FE-07 |
 | 0.1 | 2026-12-30 | 초안 작성 | 전체 |
 
-> **기준 문서**: `docs/1-domain-definition.md` 버전 2.5, `docs/2-prd.md` 버전 0.15, `docs/3-user-scenario.md` 버전 0.3, `docs/4-wireframe.md` 버전 0.6, `docs/5-project-principle.md` 버전 0.20, `docs/7-erd.md` 버전 0.7. 규칙이 다르면 이 순서대로 따른다. 단계의 순서는 PRD 6.2절(PA16)과 같다.
+> **기준 문서**: `docs/1-domain-definition.md` 버전 2.5, `docs/2-prd.md` 버전 0.16, `docs/3-user-scenario.md` 버전 0.3, `docs/4-wireframe.md` 버전 0.6, `docs/5-project-principle.md` 버전 0.22, `docs/7-erd.md` 버전 0.8. 규칙이 다르면 이 순서대로 따른다. 단계의 순서는 PRD 6.2절(PA16)과 같다.
 >
 > **표기**: `DB`, `BE`, `FE`는 이 문서의 Task 번호이다. `BR`, `Q`는 도메인 정의서, `FR`, `NFR`, `PQ`, `PA`는 PRD, `US`는 사용자 시나리오, `W`는 와이어프레임, `C`, `L`, `N`, `T`, `O`, `D`는 프로젝트 구조 설계 원칙, `E`는 ERD의 번호이다.
 >
@@ -50,6 +52,8 @@ flowchart LR
 |---|---|---|
 | 확정하지 않은 기술 선택 11건 (D-01~D-03, D-05~D-11, D-14) | 원칙 7.1절 | D-01~D-03은 전체, D-05와 D-11은 BE-04, D-14는 BE-03, D-06과 D-09는 FE-01, D-10은 FE-07~FE-09 |
 
+백엔드(BE-01~BE-12)는 D-01~D-03, D-05, D-07, D-08, D-11, D-14의 권장안대로 구현했다.
+
 ## 3. API 목록
 
 앞 문서에 없어 이 계획에서 정한다. BE Task가 만들고 FE Task가 쓴다. 요청, 응답, 오류의 자세한 모양은 `backend/swagger.yaml`을 따른다. 응답 타입의 정의는 `backend/src/application/types.ts`에만 둔다. (L-17)
@@ -82,6 +86,7 @@ flowchart LR
 | `DELETE /api/shares/subscribers/:userId` | 소유자의 공유 중지 | 204 | BE-09 |
 | `DELETE /api/shares/owners/:userId` | 구독자의 구독 해제 | 204 | BE-09 |
 | `GET /api/admin/stats` | | `userCount`, `averageScheduleCount`와 각각의 목표 | BE-11 |
+| `GET /api/health` | | `status`, `checks.database`. 정상 200, 연결 실패 503. 로그인 없이 부른다 (O-22) | BE-12 뒤에 추가 |
 
 - 입력 오류의 응답은 칸 이름과 문구의 묶음이다. 칸과 관계없는 오류는 문구 하나이다. (L-18)
 - 사용자 필터는 그 사람의 카테고리를 모두 고르는 것과 같으므로(W-02) `categoryIds` 하나로 보낸다. 생략하면 볼 수 있는 카테고리 전체이다.
@@ -179,7 +184,7 @@ flowchart LR
 - **선행 Task**: DB-03
 
 **수행 작업**
-1. `package.json`, `tsconfig.json`, `.env.example`을 만든다. 패키지는 `express`, `pg`, `zod`, `jose`와 타입 정의, `typescript`뿐이다. 명령은 `start`, `dev`, `test`, `check`를 둔다. (D-01~D-04, D-07)
+1. `package.json`, `tsconfig.json`, `.env.example`을 만든다. 패키지는 `express`, `pg`, `zod`, `jose`와 타입 정의, `typescript`뿐이다. 개발 환경의 API 문서 화면에 쓰는 `swagger-ui-express`는 뒤에 추가했다(O-20). 명령은 `start`, `dev`, `test`, `check`를 둔다. (D-01~D-04, D-07)
 2. `config.ts`에서 환경 변수 9개를 읽고 검증한다. 로컬의 `.env`와 `.env.test`를 만든다. (O-02, O-04)
 3. `infrastructure/db.ts`(연결, `date`를 문자열로 받는 설정, 트랜잭션)와 `clock.ts`를 만든다. (N-06, N-07, L-11)
 4. `application/ports.ts`, `application/errors.ts`, `presentation/errorHandler.ts`, `presentation/cors.ts`, 요청 로그를 만든다. (L-19, N-11, N-12, O-09, O-11, O-12)

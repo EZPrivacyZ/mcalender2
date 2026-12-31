@@ -23,6 +23,8 @@ export type CategoryDeletion = {
 export type MovedSchedule = {
   startDate: string; droppedDate: string; hasOccurrence: boolean; nextOccurrenceDate: string | null;
 };
+type CheckStatus = 'ok' | 'error';
+export type Health = { status: CheckStatus; checks: { database: CheckStatus } };
 export type Stats = {
   userCount: number; userCountTarget: number; averageScheduleCount: number; averageScheduleCountTarget: number;
 };

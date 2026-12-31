@@ -1,10 +1,12 @@
 # MCalendar API 명세 (OpenAPI 3.1)
 #
-# 현재 버전: 0.1.7 (2026-12-30)
+# 현재 버전: 0.1.9 (2026-12-31)
 #
 # 버전 변경 이력
 # | 버전  | 일자       | 변경 내용 | 관련 항목 |
 # |-------|------------|-----------|-----------|
+# | 0.1.9 | 2026-12-31 | 구현된 API와 대조: 본문 형식 오류의 순서, 갱신과 로그아웃의 400, API 문서 화면의 Origin, 쿠키의 Expires, 같은 값의 순서, 조회 조건 오류의 순서 설명 추가 | info, 인증 API, listSchedules, getCalendar |
+# | 0.1.8 | 2026-12-31 | 상태 확인 API 추가 | getHealth |
 # | 0.1.7 | 2026-12-30 | 없는 경로의 404 문구 추가 | info |
 # | 0.1.6 | 2026-12-30 | 반복 일정의 기간이 2년을 넘을 때의 오류 추가 | InvalidSchedule |
 # | 0.1.5 | 2026-12-30 | 조회 기간 오류의 판정, 승인의 카테고리 형식 오류, 상대의 순서 설명 추가 | listSchedules, getCalendar, 공유 API, 카테고리 삭제 안내 |
@@ -18,12 +20,12 @@
 # | 문서                         | 버전 |
 # |------------------------------|------|
 # | docs/1-domain-definition.md  | 2.5  |
-# | docs/2-prd.md                | 0.15 |
+# | docs/2-prd.md                | 0.16 |
 # | docs/3-user-scenario.md      | 0.3  |
 # | docs/4-wireframe.md          | 0.6  |
-# | docs/5-project-principle.md  | 0.20 |
-# | docs/7-erd.md                | 0.7  |
-# | docs/8-plan.md               | 0.6  |
+# | docs/5-project-principle.md  | 0.22 |
+# | docs/7-erd.md                | 0.8  |
+# | docs/8-plan.md               | 0.8  |
 #
 # 고칠 때: 현재 버전과 info.version을 함께 올리고, 이력의 맨 위에 한 줄을 추가한다.
 
@@ -31,12 +33,13 @@ openapi: 3.1.0
 
 info:
   title: MCalendar API
-  version: 0.1.7
+  version: 0.1.9
   description: |
     일정관리 앱 MCalendar의 백엔드 API이다.
 
     **공통 규칙**
     - 본문은 JSON만 받는다. 스키마에 없는 항목은 무시한다. (O-05, O-09)
+    - 잘못된 JSON, 100KB를 넘는 본문, NUL 문자가 든 본문은 로그인과 `Origin`을 확인하기 전에 400과 '요청 형식이 올바르지 않습니다.'로 거부한다. (O-05)
     - 날짜는 한국 날짜 `YYYY-MM-DD`, 시각은 한국 시각 `HH:MM`이다. 종일 일정의 시각은 `null`이다. (N-05)
     - 이메일, 표시 이름, 카테고리 이름, 일정 제목, 요청 이유는 앞뒤 공백을 뺀 뒤 길이를 센다. 이모지도 한 글자로 센다. (D-11, O-06)
     - '나'는 액세스 토큰으로만 정한다. (L-05)
@@ -72,6 +75,8 @@ tags:
     description: 공유 요청과 진행 중인 공유
   - name: admin
     description: 관리자 통계
+  - name: health
+    description: 서버의 연결 상태. 액세스 토큰 없이 부른다
 
 paths:
   # ---------------------------------------------------------------- auth
@@ -237,6 +242,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/AccessToken'
+        '400':
+          $ref: '#/components/responses/InvalidBody'
         '401':
           description: 갱신 토큰이 없거나, 만료되었거나, 로그아웃했거나, 다시 쓰였다
           content:
@@ -273,7 +280,9 @@ paths:
               description: 갱신 쿠키를 지운다
               schema:
                 type: string
-              example: "refreshToken=; Max-Age=0; Path=/api/auth; HttpOnly; SameSite=Lax"
+              example: "refreshToken=; Max-Age=0; Path=/api/auth; Expires=Mon, 04 Jan 2027 00:00:00 GMT; HttpOnly; SameSite=Lax"
+        '400':
+          $ref: '#/components/responses/InvalidBody'
         '403':
           $ref: '#/components/responses/ForbiddenOrigin'
         '500':
@@ -567,11 +576,13 @@ paths:
       summary: 일정 목록
       description: |
         내 일정과 공유받은 일정을 함께 돌려준다. 반복 일정은 한 건이다. (BR-12, BR-22, W-03)
-        - 값이 같으면 시작일시, 제목 순이다. 정렬은 모두 오름차순이다.
+        - 값이 같으면 시작일시, 제목, 일정 ID 순이다. 정렬은 모두 오름차순이다.
         - 상태로 필터링해도 반복 일정의 날짜와 표시는 바뀌지 않는다.
         - 사용자 필터는 그 사람의 카테고리를 `categoryIds`에 모두 넣는 것과 같다.
 
         기간의 없는 날짜, 빈 값, 형식이 틀린 날짜는 넣지 않은 것과 같고, 두 칸이 모두 그러면 `from`에만 담는다. 종료일이 시작일보다 빠른지는 다른 오류가 없을 때 확인한다.
+
+        `categoryIds`, `statuses`, `sort`의 형식이 틀리면 기간은 확인하지 않고 `message`만 담는다.
 
         관련: FR-05, FR-06, FR-07, FR-11, FR-15, FR-18
       parameters:
@@ -1127,12 +1138,14 @@ paths:
       tags: [schedules]
       summary: 캘린더의 회차 목록
       description: |
-        기간과 하루라도 겹치는 회차를 시작일시, 제목 순으로 돌려준다. 월, 주, 일 단위가 모두 이 API를 쓴다.
+        기간과 하루라도 겹치는 회차를 시작일시, 제목, 일정 ID 순으로 돌려준다. 월, 주, 일 단위가 모두 이 API를 쓴다.
         반복 일정은 회차마다 한 건이며, 해당 날짜가 없는 달과 해의 회차는 없다. (BR-05, BR-06, BR-13, W-02)
 
         없는 날짜, 빈 값, 형식이 틀린 날짜는 넣지 않은 것과 같고, 두 칸이 모두 그러면 `from`에만 담는다. 종료일이 시작일보다 빠른지는 다른 오류가 없을 때 확인한다.
 
         기간은 시작일과 종료일을 포함해 42일까지이다. 1900년 1월과 2100년 12월의 월 단위에는 범위 밖의 날짜 칸이 있으므로, 화면이 기간을 범위 안으로 잘라 보낸다.
+
+        `categoryIds`의 형식이 틀리면 기간은 확인하지 않고 `message`만 담는다.
 
         관련: FR-05, FR-08, FR-11, FR-13, FR-16
       parameters:
@@ -1668,6 +1681,40 @@ paths:
         '500':
           $ref: '#/components/responses/InternalError'
 
+  # ---------------------------------------------------------------- health
+  /api/health:
+    get:
+      operationId: getHealth
+      tags: [health]
+      summary: 상태 확인
+      description: |
+        연결하는 대상을 요청할 때마다 확인한다. 응답하지 않는 대상은 3초 뒤 실패로 본다.
+        지금 연결하는 대상은 PostgreSQL 하나이며, 외부 API나 다른 백엔드는 없다. (O-22)
+
+        관련: NFR-08
+      security: []
+      responses:
+        '200':
+          description: 모든 대상에 연결된다
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: ok
+                checks:
+                  database: ok
+        '503':
+          description: 연결할 수 없는 대상이 있다. 오류 내용은 넣지 않는다
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: error
+                checks:
+                  database: error
+
 components:
   securitySchemes:
     accessToken:
@@ -1688,14 +1735,14 @@ components:
         갱신에서 바로 앞의 토큰을 30초 안에 다시 받았을 때는 보내지 않는다. (O-08, O-17)
       schema:
         type: string
-      example: "refreshToken=a1b2c3; Max-Age=604800; Path=/api/auth; HttpOnly; SameSite=Lax"
+      example: "refreshToken=a1b2c3; Max-Age=604800; Path=/api/auth; Expires=Mon, 11 Jan 2027 00:00:00 GMT; HttpOnly; SameSite=Lax"
 
   parameters:
     Origin:
       name: Origin
       in: header
       required: true
-      description: 브라우저가 저절로 넣는다. `FRONTEND_ORIGIN`과 다르거나 없으면 403이다 (O-09)
+      description: 브라우저가 저절로 넣는다. `FRONTEND_ORIGIN`과 다르거나 없으면 403이다. `SWAGGER_UI`가 `true`이면 API 문서 화면의 주소 `http://localhost:PORT`도 받는다 (O-09, O-20)
       schema:
         type: string
       example: "http://localhost:5173"
@@ -1727,6 +1774,14 @@ components:
       example: [2, 6, 4]
 
   responses:
+    InvalidBody:
+      description: 보낸 본문이 잘못된 JSON이거나, 100KB를 넘거나, NUL 문자가 들어 있다. 이 API는 본문을 쓰지 않으므로 보내지 않으면 나지 않는다
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/MessageError'
+          example:
+            message: "요청 형식이 올바르지 않습니다."
     InvalidRequest:
       description: 경로나 쿼리의 값이 잘못된 형식이다. 화면에서는 나지 않는다
       content:
@@ -1786,7 +1841,7 @@ components:
           example:
             message: "로그인이 필요합니다. 다시 로그인하세요."
     ForbiddenOrigin:
-      description: "`Origin`이 `FRONTEND_ORIGIN`과 다르다 (O-09)"
+      description: "`Origin`이 없거나 허용한 주소가 아니다 (O-09, O-20)"
       content:
         application/json:
           schema:
@@ -1835,6 +1890,24 @@ components:
             message: "처리하지 못했습니다. 연결을 확인하고 다시 시도하세요."
 
   schemas:
+    # 상태 확인
+    Health:
+      type: object
+      required: [status, checks]
+      properties:
+        status:
+          type: string
+          enum: [ok, error]
+          description: 모든 대상이 ok일 때만 ok
+        checks:
+          type: object
+          required: [database]
+          properties:
+            database:
+              type: string
+              enum: [ok, error]
+              description: PostgreSQL 연결 상태
+
     # 오류
     FieldErrors:
       type: object
