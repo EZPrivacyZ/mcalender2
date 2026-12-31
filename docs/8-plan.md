@@ -18,7 +18,7 @@
 | 0.2 | 2026-12-30 | API 명세(`backend/swagger.yaml`) 연결, 캘린더의 범위 밖 날짜 확인 추가 | 3절, BE-12, FE-07 |
 | 0.1 | 2026-12-30 | 초안 작성 | 전체 |
 
-> **기준 문서**: `docs/1-domain-definition.md` 버전 2.7, `docs/2-prd.md` 버전 0.18, `docs/3-user-scenario.md` 버전 0.5, `docs/4-wireframe.md` 버전 0.9, `docs/5-project-principle.md` 버전 0.27, `docs/7-erd.md` 버전 0.8. 규칙이 다르면 이 순서대로 따른다. 단계의 순서는 PRD 6.2절(PA16)과 같다.
+> **기준 문서**: `docs/1-domain-definition.md` 버전 2.7, `docs/2-prd.md` 버전 0.18, `docs/3-user-scenario.md` 버전 0.5, `docs/4-wireframe.md` 버전 0.9, `docs/5-project-principle.md` 버전 0.28, `docs/7-erd.md` 버전 0.8. 규칙이 다르면 이 순서대로 따른다. 단계의 순서는 PRD 6.2절(PA16)과 같다.
 >
 > **표기**: `DB`, `BE`, `FE`는 이 문서의 Task 번호이다. `BR`, `Q`는 도메인 정의서, `FR`, `NFR`, `PQ`, `PA`는 PRD, `US`는 사용자 시나리오, `W`는 와이어프레임, `C`, `L`, `N`, `T`, `O`, `D`는 프로젝트 구조 설계 원칙, `E`는 ERD의 번호이다.
 >
