@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "VITE_API_BASE_URL=https://mcal-lcm.vercel.app npm run build",
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://mcal-lcm-be.vercel.app/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
