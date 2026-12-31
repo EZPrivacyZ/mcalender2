@@ -1,0 +1,16 @@
+/* 폭 360px, 좁으면 좌우 16px을 뺀 폭 (스타일 5절) */
+.page {
+  width: min(360px, 100% - 32px);
+  margin: var(--space-6) auto;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.head h1 {
+  margin: 0;
+}

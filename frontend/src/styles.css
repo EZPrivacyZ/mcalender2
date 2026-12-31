@@ -1,0 +1,445 @@
+/* 값은 docs/9. Style.md 3절을 따른다 (N-13) */
+:root {
+  color-scheme: light dark; /* 시스템 설정 */
+
+  /* 강조 */
+  --color-primary: light-dark(#6d5bf0, #a195f5);
+  --color-primary-strong: light-dark(#5d4bde, #bcb3fa); /* 누를 때, 링크와 고른 항목의 글자 */
+  --color-primary-weak: light-dark(#f1effe, #2e2852); /* 고른 항목, 끌어 놓을 날짜의 바탕 */
+
+  /* 글자 */
+  --color-text: light-dark(#222222, #e4e4e4);
+  --color-text-sub: light-dark(#666666, #b0b0b0);
+  --color-text-faint: light-dark(#767676, #999999); /* 다른 달의 날짜 */
+  --color-text-disabled: light-dark(#999999, #757575);
+
+  /* 바탕과 선 */
+  --color-bg: light-dark(#ffffff, #1c1c1c);
+  --color-bg-sub: light-dark(#f8f8f8, #272727); /* 요일 줄, 표 머리, hover */
+  --color-bg-disabled: light-dark(#f2f2f2, #2e2e2e);
+  --color-line: light-dark(#ebebeb, #363636); /* 구역, 표, 주 사이 */
+  --color-line-weak: light-dark(#f2f2f2, #2a2a2a); /* 날짜 칸의 세로선 */
+  --color-line-control: light-dark(#d0d0d0, #555555); /* 버튼 */
+  --color-line-input: light-dark(#8c8c8c, #7f7f7f); /* 입력 칸, 선택 칸 */
+
+  /* 일정 (BR-14) */
+  --color-mine-bg: light-dark(#e6dffc, #3d3569);
+  --color-mine-text: light-dark(#3b2a9e, #ddd6ff);
+  --color-mine-done: light-dark(#5a5470, #bbb3da);
+  --color-shared-bg: light-dark(#d5efe8, #1a453b);
+  --color-shared-text: light-dark(#0b5345, #b5eadc);
+  --color-shared-done: light-dark(#4a625c, #93bdb1);
+
+  /* 뜻이 있는 색 */
+  --color-overdue: light-dark(#a63d00, #ffb072); /* 지연 */
+  --color-danger: light-dark(#d32f2f, #ff8a80); /* 오류, 되돌릴 수 없는 동작 */
+  --color-sunday: light-dark(#d32f2f, #ff8a80);
+  --color-today-bg: light-dark(#f5fbfd, #1d2b32);
+  --color-today-line: light-dark(#333333, #c8c8c8);
+
+  /* 글자 */
+  --font: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+
+  /* 간격 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  /* 크기 */
+  --radius: 3px;
+  --control-height: 32px;
+  --header-height: 48px;
+  --sidebar-width: 200px;
+  --shadow-dialog:
+    0 0 0 1px light-dark(transparent, #555555),
+    0 4px 16px light-dark(rgb(0 0 0 / 20%), rgb(0 0 0 / 60%));
+}
+
+/* 테마는 <html data-theme>이 정한다. 빌드한 CSS는 여기의 color-scheme만 알아보므로 인라인으로 바꾸지 않는다 */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* 일본어는 일본 글꼴을 먼저 쓴다. 한글 글꼴의 한자는 모양이 다르다 */
+:root:lang(ja) {
+  --font: 'Yu Gothic UI', 'Hiragino Sans', Meiryo, 'Malgun Gothic', sans-serif;
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --control-height: 40px; /* 손가락으로 누른다 */
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  /* 한글은 띄어쓰기에서 줄을 바꾸고, 한 줄보다 긴 단어만 자른다 */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-xl);
+}
+
+h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+
+/* 버튼 (6.1). 클래스가 없으면 '보통' */
+button {
+  height: var(--control-height);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-line-control);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+button:enabled:hover {
+  background: var(--color-bg-sub);
+}
+
+.primary {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.primary:enabled:hover {
+  border-color: var(--color-primary-strong);
+  background: var(--color-primary-strong);
+}
+
+.danger {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.dangerConfirm,
+.dangerConfirm:enabled:hover {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-bg);
+}
+
+.text,
+.text:enabled:hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-primary-strong);
+}
+
+.text:enabled:hover {
+  text-decoration: underline;
+}
+
+button:disabled {
+  border-color: var(--color-bg-disabled);
+  background: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+/* 입력 (6.4) */
+input:not([type='checkbox'], [type='radio']),
+select,
+textarea {
+  height: var(--control-height);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-line-input);
+  border-radius: var(--radius);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+}
+
+textarea {
+  height: auto;
+  padding: var(--space-2);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--color-primary);
+}
+
+input[aria-invalid='true'],
+select[aria-invalid='true'],
+textarea[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+:is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.fieldError,
+.actionError {
+  margin: var(--space-1) 0;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+/* 칸 하나. :where는 화면의 .module.css가 덮어쓸 수 있게 우선순위를 0으로 둔다 */
+:where(.field) {
+  margin-bottom: var(--space-3);
+}
+
+:where(.field label > span) {
+  display: block;
+  font-weight: 700;
+}
+
+:where(.field) :where(input:not([type='checkbox'], [type='radio']), select, textarea) {
+  width: 100%;
+  min-width: 0;
+}
+
+.hint {
+  margin: var(--space-1) 0;
+  color: var(--color-text-sub);
+  font-size: var(--text-sm);
+}
+
+/* 머리띠와 메뉴 (5절, 6.3) */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-4);
+  min-height: var(--header-height);
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.appName {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 44px;
+}
+
+nav {
+  display: flex;
+  align-self: stretch;
+  gap: var(--space-3);
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+nav a[aria-current='page'] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary-strong);
+  font-weight: 700;
+}
+
+.userName {
+  overflow: hidden;
+  max-width: 20em;
+  margin-left: auto;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  nav {
+    order: 1; /* 둘째 줄 */
+    width: 100%;
+    height: 44px;
+  }
+
+  .userName {
+    display: none;
+  }
+
+  header > button {
+    margin-left: auto;
+  }
+}
+
+header + .actionError {
+  padding: 0 var(--space-3);
+}
+
+a.link {
+  color: var(--color-primary-strong);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a.link:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 공유, 마이페이지의 두 열 (8.3). 자식은 왼쪽 열과 오른쪽 열 */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-3);
+  padding: 0 var(--space-3);
+}
+
+.columns > * {
+  min-width: 0;
+}
+
+.columns > * + * {
+  border-left: 1px solid var(--color-line);
+  padding-left: var(--space-3);
+}
+
+.columns section {
+  padding: var(--space-4) 0;
+}
+
+.columns section + section {
+  border-top: 1px solid var(--color-line);
+}
+
+/* 필터가 있는 화면. 자식은 .filterPanel과 내용 */
+.withFilter {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+
+.withFilter > * {
+  min-width: 0;
+}
+
+.filterPanel {
+  padding: var(--space-3);
+  border-right: 1px solid var(--color-line);
+}
+
+@media (min-width: 1024px) {
+  .filterToggle {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .columns,
+  .withFilter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columns > * + * {
+    border-top: 1px solid var(--color-line);
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .filterPanel {
+    display: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-bg-sub);
+  }
+
+  .filterPanel[data-open='true'] {
+    display: block;
+  }
+}
+
+/* 상태 글자 (8.2) */
+.statusText[data-status='overdue'] {
+  color: var(--color-overdue);
+  font-weight: 700;
+}
+
+.statusText:is([data-status='inProgress'], [data-status='incomplete'], [data-status='pending']) {
+  font-weight: 700;
+}
+
+.statusText:is([data-status='done'], [data-status='rejected']) {
+  color: var(--color-text-sub);
+}
+
+/* 대화상자 (6.5). 폭은 W-08의 값이고 W-04는 ScheduleDialog.module.css가 바꾼다 */
+dialog {
+  width: min(440px, 100% - 32px);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-dialog);
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* 공통 상태 (6.6) */
+.status {
+  padding: var(--space-6) var(--space-3);
+  color: var(--color-text-sub);
+  text-align: center;
+}
+
+.status [role='alert'] {
+  color: var(--color-text);
+}
+
+.notice {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-sub);
+  color: var(--color-text);
+}
+
+/* 1024px 미만에서 입력 글자가 16px보다 작으면 iOS Safari가 화면을 확대한다 */
+@media (max-width: 1023px) {
+  input:not([type='checkbox'], [type='radio']),
+  select,
+  textarea {
+    font-size: var(--text-lg);
+  }
+}

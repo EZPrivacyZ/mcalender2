@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>MCalendar</title>
+    <script>
+      try {
+        const language = localStorage.getItem('mcalendar.language');
+        if (language === 'en' || language === 'ja') document.documentElement.lang = language;
+        const theme = localStorage.getItem('mcalendar.theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch {
+        // 저장소가 막혀 있으면 한국어와 시스템 설정이다
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

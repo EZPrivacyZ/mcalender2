@@ -1,0 +1,95 @@
+/* 열 제목 아래 첫 구역 위에도 선을 긋는다 (W-05) */
+.columnTitle {
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li + li {
+  margin-top: var(--space-4);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* 긴 이름과 이메일은 한 줄에서 줄인다 (와이어프레임 2.3) */
+.name {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 이유는 줄이지 않고 줄을 바꾼다 */
+.reason {
+  margin: var(--space-1) 0 var(--space-2);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.categories {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.row > button,
+.row > :global(.statusText) {
+  flex-shrink: 0;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+/* 칸 이름의 모양(.field label > span)이 아니라 선택 칸 옆의 글자이다 */
+.choices label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-height);
+  max-width: 100%;
+}
+
+.choices label > span {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.count {
+  color: var(--color-text-sub);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}

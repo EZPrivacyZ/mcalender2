@@ -14,6 +14,8 @@
 | 기술 아키텍처 다이어그램 | [`docs/6-arch-diagram.md`](docs/6-arch-diagram.md) | 전체 구조와 로그인 흐름 그림 | 구조를 빠르게 파악할 때 |
 | ERD | [`docs/7-erd.md`](docs/7-erd.md) | 테이블, 컬럼, 제약, 규칙을 지키는 위치, 확정한 결정(E) | DB 스키마나 SQL을 쓸 때 |
 | 실행 계획 | [`docs/8-plan.md`](docs/8-plan.md) | Task별 수행 작업, 완료 조건, 선행 Task, API 목록. 작업 순서는 이 문서를 따른다 | 구현을 시작하거나 진행 상황을 확인할 때 |
+| 스타일 가이드 | [`docs/9. Style.md`](docs/9.%20Style.md) | 색, 글자, 간격, 컴포넌트의 모양, CSS 변수 | 화면의 스타일을 쓸 때 |
+| 화면 샘플 | [`docs/samples/`](docs/samples/) | 와이어프레임에 스타일 가이드를 적용한 SVG 그림과 어두운 테마의 PNG 그림(`dark-*.png`) | 화면의 완성된 모습을 볼 때 |
 | API 명세 | [`backend/swagger.yaml`](backend/swagger.yaml) | API의 요청, 응답, 오류 문구 (OpenAPI 3.1) | API를 만들거나 부를 때. API를 바꾸면 함께 고친다 |
 | DB 스키마 | [`backend/db/schema.sql`](backend/db/schema.sql) | 데이터베이스를 만드는 DDL. ERD를 따른다 | 데이터베이스를 만들거나 SQL을 쓸 때 |
 | 프롬프트 기록 | `docs/0-prompt/` | 날짜별 프롬프트와 결과 | 과거 결정의 경위를 확인할 때 |

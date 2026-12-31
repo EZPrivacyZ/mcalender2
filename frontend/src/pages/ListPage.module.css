@@ -1,0 +1,232 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.add {
+  margin-left: auto;
+}
+
+.filterHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.from {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-1);
+}
+
+.section {
+  margin-bottom: var(--space-3);
+}
+
+.statuses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.statuses legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.statuses label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 24px;
+}
+
+.content {
+  padding: var(--space-3);
+}
+
+/* 목록의 표 (스타일 8.1) */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th {
+  height: 32px;
+  background: var(--color-bg-sub);
+  color: var(--color-text-sub);
+  text-align: left;
+}
+
+.table :is(th, td) {
+  overflow: hidden;
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table th:nth-child(1) {
+  width: 56px;
+}
+
+.table th:nth-child(2) {
+  width: 270px;
+}
+
+.table th:nth-child(4) {
+  width: 96px;
+}
+
+.table th:nth-child(5) {
+  width: 112px;
+}
+
+.table th:nth-child(6) {
+  width: 104px;
+}
+
+.table td {
+  height: 40px;
+}
+
+/* 긴 기간은 줄이지 않고 줄을 바꾼다 */
+.table td:nth-child(2) {
+  white-space: normal;
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:hover {
+  background: var(--color-bg-sub);
+}
+
+.table td button {
+  display: block;
+  overflow: hidden;
+  max-width: 100%;
+  padding: 0;
+  color: var(--color-text);
+  font-weight: 400;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* :global(.text)의 색보다 앞선다 */
+.table td button:enabled:hover {
+  color: var(--color-text);
+}
+
+@media (min-width: 1024px) {
+  .statuses label {
+    font-size: var(--text-sm);
+  }
+}
+
+/* 좁으면 일정마다 세 줄이다 */
+@media (max-width: 1023px) {
+  .add {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .sort {
+    margin-left: auto;
+  }
+
+  .statuses label {
+    min-height: 32px;
+  }
+
+  .content {
+    padding: 0 var(--space-3);
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: 32px fit-content(45%) minmax(0, 1fr) auto;
+    grid-template-areas:
+      'check title title status'
+      '. period period period'
+      '. owner category category';
+    align-items: center;
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .table td {
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .table td:nth-child(1) {
+    grid-area: check;
+  }
+
+  .table td:nth-child(2) {
+    grid-area: period;
+  }
+
+  .table td:nth-child(3) {
+    grid-area: title;
+  }
+
+  .table td:nth-child(4) {
+    grid-area: owner;
+  }
+
+  .table td:nth-child(5) {
+    grid-area: category;
+  }
+
+  .table td:nth-child(5)::before {
+    content: ' / ';
+    white-space: pre;
+  }
+
+  .table td:nth-child(6) {
+    grid-area: status;
+    padding-left: var(--space-2);
+  }
+
+  .table td:is(:nth-child(2), :nth-child(4), :nth-child(5)) {
+    color: var(--color-text-sub);
+    font-size: var(--text-sm);
+  }
+
+  .table td button {
+    height: auto;
+    min-height: 24px;
+    font-weight: 700;
+  }
+}

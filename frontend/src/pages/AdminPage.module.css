@@ -1,0 +1,29 @@
+/* 목록의 표와 같은 모양, 최대 폭 480px (스타일 8.1, 8.3) */
+.table {
+  width: min(480px, 100% - 24px);
+  margin: var(--space-3);
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  height: 40px;
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+  text-align: right;
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table thead th {
+  height: 32px;
+  background: var(--color-bg-sub);
+  color: var(--color-text-sub);
+}
+
+.table tbody th {
+  font-weight: 400;
+}

@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="764" viewBox="0 0 360 764" role="img" aria-labelledby="title desc">
+<title id="title">W-02 캘린더, 360px 월</title>
+<desc id="desc">서준의 2027년 1월 8일 09:00. 8일을 고른 상태 (US-08). 배치는 docs/4-wireframe.md 0.6의 W-02, 색과 크기는 docs/9. Style.md 0.1을 따른다.</desc>
+<style>
+  /* 값은 스타일 가이드 3절의 변수와 같다. SVG 보기 프로그램에 따라 var()가 되지 않아 값을 그대로 적는다 */
+  text { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; fill: #222222; font-variant-numeric: tabular-nums; }
+  .xs { font-size: 11px } .sm { font-size: 12px } .md { font-size: 14px } .lg { font-size: 16px } .xl { font-size: 20px } .b { font-weight: 700 }
+  .w { fill: #ffffff } .on { fill: #5d4bde } .subt { fill: #666666 } .faint { fill: #767676 } .sun { fill: #d32f2f } .late { fill: #a63d00 }
+  .mine { fill: #3b2a9e } .shared { fill: #0b5345 } .shareddone { fill: #4a625c }
+  .bg { fill: #ffffff } .sub { fill: #f8f8f8 } .fillp { fill: #6d5bf0 } .minebg { fill: #e6dffc } .sharedbg { fill: #d5efe8 } .todaybg { fill: #f5fbfd }
+  .btn { fill: #ffffff; stroke: #d0d0d0 } .seg { fill: #f8f8f8; stroke: #d0d0d0 } .today { fill: none; stroke: #333333 }
+  .line { stroke: #ebebeb } .weak { stroke: #f2f2f2 } .arrow { fill: none; stroke: #222222; stroke-width: 1.5 }
+</style>
+<rect width="360" height="764" class="bg"/>
+
+<!-- 공통 틀: 두 줄, 줄마다 44px (스타일 5절, 6.3절) -->
+<text x="12" y="28" class="lg b">MCalendar</text>
+<rect x="272.5" y="2.5" width="75" height="39" rx="3" class="btn"/>
+<text x="310" y="27" class="md b" text-anchor="middle">로그아웃</text>
+<text x="12" y="71" class="md b on">캘린더</text>
+<rect x="12" y="86" width="42" height="2" class="fillp"/>
+<text x="74" y="71" class="md">목록</text>
+<text x="122" y="71" class="md">공유</text>
+<text x="170" y="71" class="md">마이페이지</text>
+<path d="M0 87.5H360" class="line"/>
+
+<!-- 기간 이동과 단위 전환 (스타일 6.1절, 6.2절) -->
+<rect x="12.5" y="96.5" width="39" height="39" rx="3" class="btn"/>
+<path d="M34.5 111l-5 5 5 5" class="arrow"/>
+<text x="116" y="123" class="xl b" text-anchor="middle">2027년 1월</text>
+<rect x="180.5" y="96.5" width="39" height="39" rx="3" class="btn"/>
+<path d="M197.5 111l5 5-5 5" class="arrow"/>
+<path d="M15 144H52V184H15a3 3 0 0 1-3-3V147a3 3 0 0 1 3-3z" class="fillp"/>
+<path d="M52 144.5H92V183.5H52" class="seg"/>
+<path d="M92 144.5h36.5a3 3 0 0 1 3 3v33a3 3 0 0 1-3 3H92z" class="seg"/>
+<text x="32" y="169" class="md b w" text-anchor="middle">월</text>
+<text x="72" y="169" class="md b" text-anchor="middle">주</text>
+<text x="112" y="169" class="md b" text-anchor="middle">일</text>
+<rect x="140.5" y="144.5" width="55" height="39" rx="3" class="btn"/>
+<text x="168" y="169" class="md b" text-anchor="middle">필터</text>
+<rect x="256.5" y="144.5" width="91" height="39" rx="3" class="fillp"/>
+<text x="302" y="169" class="md b w" text-anchor="middle">일정 등록</text>
+
+<!-- 요일 줄 (스타일 7.1절) -->
+<rect x="0" y="192" width="360" height="28" class="sub"/>
+<text x="4" y="210" class="sm sun">일</text>
+<text x="55.43" y="210" class="sm">월</text>
+<text x="106.86" y="210" class="sm">화</text>
+<text x="158.29" y="210" class="sm">수</text>
+<text x="209.71" y="210" class="sm">목</text>
+<text x="261.14" y="210" class="sm">금</text>
+<text x="312.57" y="210" class="sm">토</text>
+
+<!-- 날짜 칸: 최소 높이 64px, 여백 2px -->
+<rect x="257.14" y="284" width="51.43" height="64" class="todaybg"/>
+<path d="M51.43 220V604" class="weak"/>
+<path d="M102.86 220V604" class="weak"/>
+<path d="M154.29 220V604" class="weak"/>
+<path d="M205.71 220V604" class="weak"/>
+<path d="M257.14 220V604" class="weak"/>
+<path d="M308.57 220V604" class="weak"/>
+<path d="M0 283.5H360" class="line"/>
+<path d="M0 347.5H360" class="line"/>
+<path d="M0 411.5H360" class="line"/>
+<path d="M0 475.5H360" class="line"/>
+<path d="M0 539.5H360" class="line"/>
+<path d="M0 603.5H360" class="line"/>
+<text x="4" y="234" class="xs faint">12-27</text>
+<text x="55.43" y="234" class="xs faint">12-28</text>
+<text x="106.86" y="234" class="xs faint">12-29</text>
+<text x="158.29" y="234" class="xs faint">12-30</text>
+<text x="209.71" y="234" class="xs faint">12-31</text>
+<text x="261.14" y="234" class="xs">1</text>
+<text x="312.57" y="234" class="xs">2</text>
+<text x="4" y="298" class="xs sun">3</text>
+<text x="55.43" y="298" class="xs">4</text>
+<text x="106.86" y="298" class="xs">5</text>
+<text x="158.29" y="298" class="xs">6</text>
+<text x="209.71" y="298" class="xs">7</text>
+<rect x="260.14" y="287" width="16" height="14" rx="3" class="fillp"/>
+<text x="268.14" y="298" class="xs b w" text-anchor="middle">8</text>
+<text x="312.57" y="298" class="xs">9</text>
+<text x="4" y="362" class="xs sun">10</text>
+<text x="55.43" y="362" class="xs">11</text>
+<text x="106.86" y="362" class="xs">12</text>
+<text x="158.29" y="362" class="xs">13</text>
+<text x="209.71" y="362" class="xs">14</text>
+<text x="261.14" y="362" class="xs">15</text>
+<text x="312.57" y="362" class="xs">16</text>
+<text x="4" y="426" class="xs sun">17</text>
+<text x="55.43" y="426" class="xs">18</text>
+<text x="106.86" y="426" class="xs">19</text>
+<text x="158.29" y="426" class="xs">20</text>
+<text x="209.71" y="426" class="xs">21</text>
+<text x="261.14" y="426" class="xs">22</text>
+<text x="312.57" y="426" class="xs">23</text>
+<text x="4" y="490" class="xs sun">24</text>
+<text x="55.43" y="490" class="xs">25</text>
+<text x="106.86" y="490" class="xs">26</text>
+<text x="158.29" y="490" class="xs">27</text>
+<text x="209.71" y="490" class="xs">28</text>
+<text x="261.14" y="490" class="xs">29</text>
+<text x="312.57" y="490" class="xs">30</text>
+<text x="4" y="554" class="xs sun">31</text>
+<text x="55.43" y="554" class="xs faint">02-01</text>
+<text x="106.86" y="554" class="xs faint">02-02</text>
+<text x="158.29" y="554" class="xs faint">02-03</text>
+<text x="209.71" y="554" class="xs faint">02-04</text>
+<text x="261.14" y="554" class="xs faint">02-05</text>
+<text x="312.57" y="554" class="xs faint">02-06</text>
+
+<!-- 일정: 여러 날은 한 주 안에서 막대 하나로 잇고, 날짜마다 첫 글자나 소유자를 적는다 -->
+<path d="M56.43 303H97.86a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H56.43a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3z" class="sharedbg"/>
+<text x="56.43" y="317" class="xs b shareddone">v지민</text>
+<path d="M107.86 303H252.14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H107.86a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3z" class="sharedbg"/>
+<text x="107.86" y="317" class="xs b shared"><tspan class="late">!</tspan>지민</text>
+<text x="159.29" y="317" class="xs b shared"><tspan class="late">!</tspan>지민</text>
+<text x="210.71" y="317" class="xs b shared"><tspan class="late">!</tspan>지민</text>
+<path d="M159.29 325H252.14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H159.29a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3z" class="minebg"/>
+<text x="159.29" y="339" class="xs b mine"><tspan class="late">!</tspan>(업)</text>
+<text x="210.71" y="339" class="xs b mine"><tspan class="late">!</tspan>(업)</text>
+<path d="M262.14 303H360v20H262.14a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3z" class="minebg"/>
+<text x="262.14" y="317" class="xs b mine">(업)</text>
+<text x="313.57" y="317" class="xs b mine">(업)</text>
+<path d="M262.14 325H303.57a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H262.14a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3z" class="minebg"/>
+<text x="262.14" y="339" class="xs b mine">(기)</text>
+<path d="M0 367H97.86a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H0z" class="minebg"/>
+<text x="5" y="381" class="xs b mine">(업)</text>
+<text x="56.43" y="381" class="xs b mine">(업)</text>
+<path d="M56.43 389H97.86a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H56.43a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3z" class="sharedbg"/>
+<text x="56.43" y="403" class="xs b shared">지민</text>
+<path d="M56.43 431H97.86a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H56.43a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3z" class="sharedbg"/>
+<text x="56.43" y="445" class="xs b shared">지민</text>
+<path d="M56.43 495H97.86a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H56.43a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3z" class="sharedbg"/>
+<text x="56.43" y="509" class="xs b shared">지민</text>
+<path d="M56.43 559H97.86a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H56.43a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3z" class="sharedbg"/>
+<text x="56.43" y="573" class="xs b shared">지민</text>
+
+<!-- 오늘 테두리 -->
+<rect x="257.64" y="284.5" width="50.43" height="62" class="today"/>
+
+<!-- 고른 날짜의 일정 목록 -->
+<text x="12" y="628" class="md b">01-08(금)</text>
+<path d="M0 639.5H360" class="line"/>
+<rect x="12" y="649" width="30" height="20" rx="3" class="minebg"/>
+<text x="27" y="663" class="sm b mine" text-anchor="middle">(업)</text>
+<text x="50" y="664" class="md">발표 준비</text>
+<text x="348" y="664" class="md b" text-anchor="end">진행중</text>
+<text x="50" y="684" class="sm subt">01-08(금) ~ 01-11(월)</text>
+<path d="M0 695.5H360" class="line"/>
+<rect x="12" y="705" width="30" height="20" rx="3" class="minebg"/>
+<text x="27" y="719" class="sm b mine" text-anchor="middle">(기)</text>
+<text x="50" y="720" class="md">치과 예약</text>
+<text x="348" y="720" class="md" text-anchor="end">미시작</text>
+<text x="50" y="740" class="sm subt">15:00~16:00</text>
+<path d="M0 751.5H360" class="line"/>
+</svg>

@@ -1,0 +1,72 @@
+/* 일정의 모양 (스타일 7.2) */
+.bar {
+  overflow: hidden;
+  min-width: 0;
+  min-height: 20px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius);
+  background: var(--color-shared-bg);
+  color: var(--color-shared-text);
+  font-size: var(--text-sm);
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.bar[data-mine='true'] {
+  background: var(--color-mine-bg);
+  color: var(--color-mine-text);
+}
+
+.bar[data-status='done'] {
+  color: var(--color-shared-done);
+}
+
+.bar[data-status='done'][data-mine='true'] {
+  color: var(--color-mine-done);
+}
+
+/* 취소선은 제목에만 긋는다. 누구의 일정인지는 읽혀야 한다 */
+[data-status='done'] .title {
+  text-decoration: line-through;
+}
+
+.bar:hover .title {
+  text-decoration: underline;
+}
+
+.bar[data-status='done']:hover .title {
+  text-decoration: underline line-through;
+}
+
+.bar[data-dragged] {
+  opacity: 0.5;
+}
+
+.bar:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.mark {
+  margin-right: 2px;
+  font-weight: 700;
+}
+
+.overdue {
+  color: var(--color-overdue);
+}
+
+@media (hover: hover) {
+  .bar[draggable='true'] {
+    cursor: grab;
+  }
+}
+
+@media (max-width: 1023px) {
+  .bar {
+    padding: 0 2px;
+  }
+}

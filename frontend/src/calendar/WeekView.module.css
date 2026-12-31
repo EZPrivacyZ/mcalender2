@@ -1,0 +1,127 @@
+/* 주·일 (스타일 7.3) */
+.week {
+  display: grid;
+  align-content: start;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 날짜의 열 전체를 덮고 머리에 날짜를 적는다 */
+.column {
+  grid-row: 1 / -1;
+  overflow: hidden;
+  padding: 0 var(--space-1);
+  border-left: 1px solid var(--color-line-weak);
+  font-size: var(--text-sm);
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.column[data-sunday] {
+  color: var(--color-sunday);
+}
+
+.column[aria-current='date'] {
+  background: var(--color-today-bg);
+}
+
+.column[data-drop],
+.day[data-drop] {
+  background: var(--color-primary-weak);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.topLabel,
+.axis {
+  grid-column: 1;
+  padding: 0 var(--space-1);
+  color: var(--color-text-sub);
+  font-size: var(--text-xs);
+}
+
+.bar {
+  position: relative;
+  align-self: start;
+  margin: 0 var(--space-1);
+}
+
+.before {
+  margin-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.after {
+  margin-right: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.axis,
+.times {
+  border-top: 1px solid var(--color-line-control);
+}
+
+/* 빈 곳의 누름과 놓기는 아래의 날짜 열이 받는다 */
+.times {
+  min-width: 0;
+  padding: 0 var(--space-1);
+  background: repeating-linear-gradient(transparent 0 47px, var(--color-line) 47px 48px);
+  pointer-events: none;
+}
+
+.times > div {
+  position: relative;
+  height: 100%;
+}
+
+.times .slot {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.time {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.day {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.dayName {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-sub);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.day[data-drop] .dayName {
+  background: transparent;
+}
+
+.day[data-sunday] .dayName {
+  color: var(--color-sunday);
+}
+
+.dayName > span {
+  color: var(--color-text-sub);
+  font-weight: 400;
+}
+
+.day .row {
+  display: flex;
+  gap: var(--space-2);
+  min-height: 40px;
+  margin: var(--space-1) var(--space-3);
+  padding: 0 var(--space-2);
+  line-height: 40px;
+}
+
+.name {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}

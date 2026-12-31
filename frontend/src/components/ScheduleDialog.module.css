@@ -1,0 +1,126 @@
+/* W-04의 폭과 구역의 선 (스타일 6.5) */
+.dialog {
+  width: min(560px, 100% - 32px);
+  padding: 0;
+}
+
+.dialog h2 {
+  margin: 0;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.completion {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.occurrence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-variant-numeric: tabular-nums;
+}
+
+.occurrence button {
+  margin-left: auto;
+}
+
+.body {
+  padding: var(--space-4);
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.name {
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.body dl {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: var(--space-2) 0;
+}
+
+.body dt {
+  font-weight: 700;
+}
+
+.body dd {
+  margin: 0;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-line);
+  background: var(--color-bg);
+}
+
+.footer > :global(.dialogActions) {
+  margin-top: 0;
+}
+
+.delete {
+  margin-right: auto;
+}
+
+/* 1024px 이상은 이름이 왼쪽 80px이다 (6.4) */
+@media (min-width: 1024px) {
+  .form :global(.field) {
+    display: grid;
+    grid-template-columns: 80px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .form :global(.field) > label {
+    display: contents;
+  }
+
+  .form :global(.field) > :not(label, .label) {
+    grid-column: 2;
+  }
+}
+
+/* 좁으면 화면을 채우고 버튼 줄을 아래에 둔다 */
+@media (max-width: 1023px) {
+  .dialog {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .footer {
+    margin-top: auto;
+  }
+}

@@ -1,0 +1,80 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-right: var(--space-4);
+}
+
+.period h1 {
+  min-width: 0;
+  margin: 0;
+  line-height: 1.2;
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+
+.period button {
+  flex: none;
+  min-width: var(--control-height);
+}
+
+/* 월·주·일 전환 (6.2) */
+.units {
+  display: flex;
+}
+
+.units button {
+  min-width: var(--control-height);
+  border-radius: 0;
+  background: var(--color-bg-sub);
+}
+
+.units button + button {
+  border-left: 0;
+}
+
+.units button:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.units button:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.units button[aria-pressed='true'],
+.units button[aria-pressed='true']:enabled:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.create {
+  margin-left: auto;
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+}
+
+@media (max-width: 1023px) {
+  .period {
+    width: 100%;
+    gap: var(--space-2);
+    margin-right: 0;
+  }
+
+  /* 영어의 월·주·일도 [필터], [등록]과 한 줄에 든다 */
+  .units button {
+    padding: 0 var(--space-2);
+  }
+}
